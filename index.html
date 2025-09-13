@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGen - Advanced Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="app-title">
+                <span class="title-part">Secure</span><span class="title-part accent">Gen</span>
+            </h1>
+            <p class="subtitle">Advanced Cryptographic Password Generator</p>
+        </header>
+
+        <main class="main-content">
+            <div class="generator-panel">
+                <div class="password-section">
+                    <div class="password-display-container">
+                        <div class="password-display" id="passwordDisplay">
+                            <span class="placeholder-text">Click "Generate Password" to create a secure password</span>
+                        </div>
+                        <button class="copy-btn" id="copyBtn" disabled>
+                            <span class="copy-icon">📋</span>
+                            <span class="copy-text">Copy</span>
+                        </button>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar-container">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                        <span class="strength-label" id="strengthLabel">No password generated</span>
+                    </div>
+                </div>
+
+                <div class="config-section">
+                    <div class="length-control">
+                        <label for="lengthSlider" class="control-label">
+                            Password Length: <span id="lengthValue">16</span>
+                        </label>
+                        <input type="range" id="lengthSlider" min="8" max="64" value="16" class="length-slider">
+                    </div>
+
+                    <div class="character-options">
+                        <div class="option-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="includeUppercase" checked>
+                                <span class="checkmark"></span>
+                                <span class="option-label">Uppercase (A-Z)</span>
+                            </label>
+                        </div>
+                        <div class="option-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="includeLowercase" checked>
+                                <span class="checkmark"></span>
+                                <span class="option-label">Lowercase (a-z)</span>
+                            </label>
+                        </div>
+                        <div class="option-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="includeNumbers" checked>
+                                <span class="checkmark"></span>
+                                <span class="option-label">Numbers (0-9)</span>
+                            </label>
+                        </div>
+                        <div class="option-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="includeSymbols" checked>
+                                <span class="checkmark"></span>
+                                <span class="option-label">Symbols (!@#$%^...)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="generate-btn" id="generateBtn">
+                        <span class="btn-text">Generate Password</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <h3>Password History</h3>
+                    <button class="history-toggle" id="historyToggle">
+                        <span class="toggle-icon">◀</span>
+                    </button>
+                </div>
+                <div class="history-content">
+                    <div class="history-list" id="historyList">
+                        <div class="history-empty">
+                            <p>No passwords generated yet</p>
+                        </div>
+                    </div>
+                    <button class="clear-history-btn" id="clearHistoryBtn">
+                        Clear History
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <div class="notification" id="copyNotification">
+            <span class="notification-icon">✓</span>
+            <span class="notification-text">Password copied to clipboard!</span>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <span class="error-icon">⚠</span>
+            <span class="error-text"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
